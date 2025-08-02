@@ -1,0 +1,11 @@
+Erlang/OTP 27 [erts-15.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]
+
+Eshell V15.2 (press Ctrl+G to abort, type help(). for help)
+1> <<X:4,Y:2>> = <<42:6>>.
+<<42:6>>
+
+2> <<C:4,D:4>> = <<1998:6>>.
+** exception error: no match of right hand side value <<14:6>> // 1998 нельзя представить в 6 битах
+
+3> <<C:4,D:2>> = <<1998:8>>.
+** exception error: no match of right hand side value <<"Î">> // 6 != 8, несоответствие размера

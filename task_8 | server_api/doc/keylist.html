@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Module keylist</title>
+<link rel="stylesheet" type="text/css" href="stylesheet.css" title="EDoc">
+</head>
+<body bgcolor="white">
+<div class="navbar"><a name="#navbar_top"></a><table width="100%" border="0" cellspacing="0" cellpadding="2" summary="navigation bar"><tr><td><a href="overview-summary.html" target="overviewFrame">Overview</a></td><td><a href="http://www.erlang.org/"><img src="erlang.png" align="right" border="0" alt="erlang logo"></a></td></tr></table></div>
+<hr>
+
+<h1>Module keylist</h1>
+<ul class="index"><li><a href="#description">Description</a></li><li><a href="#index">Function Index</a></li><li><a href="#functions">Function Details</a></li></ul>A child server for storing key-value pairs with optional comments.
+
+<p><b>Authors:</b> Stepakin Matvey.</p>
+
+<h2><a name="description">Description</a></h2><p>A child server for storing key-value pairs with optional comments.</p>
+  
+   This module implements a simple key-value store process that can be managed
+   by a supervisor. Each key maps to a {Value, Comment} tuple.
+  
+<h2><a name="index">Function Index</a></h2>
+<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#add-4">add/4</a></td><td>Adds a new key-value pair with comment to the store.</td></tr>
+<tr><td valign="top"><a href="#delete-2">delete/2</a></td><td>Deletes a key-value pair from the store.</td></tr>
+<tr><td valign="top"><a href="#find-2">find/2</a></td><td>Finds a value by key without removal.</td></tr>
+<tr><td valign="top"><a href="#is_member-2">is_member/2</a></td><td>Checks if a key exists in the store.</td></tr>
+<tr><td valign="top"><a href="#take-2">take/2</a></td><td>Retrieves and removes a value by key.</td></tr>
+</table>
+
+<h2><a name="functions">Function Details</a></h2>
+
+<h3 class="function"><a name="add-4">add/4</a></h3>
+<div class="spec">
+<p><code>add(Name::atom(), Key::<a href="#type-key" docgen-rel="seetype" docgen-href="#key/0">key()</a>, Value::<a href="#type-value" docgen-rel="seetype" docgen-href="#value/0">value()</a>, Comment::<a href="#type-comment" docgen-rel="seetype" docgen-href="#comment/0">comment()</a>) -&gt; ok</code><br></p>
+<p><code>Name</code>: The registered name of the process<br>
+<code>Key</code>: The key to add (any Erlang term)<br>
+<code>Value</code>: The value to store (any Erlang term)<br>
+<code>Comment</code>: String description of the entry
+ <br>
+</p>
+<p>returns: ok Returns immediately, check process mailbox for {ok, added}
+  or {error, key_exists} response</p>
+</div><p>Adds a new key-value pair with comment to the store.
+ </p>
+
+<h3 class="function"><a name="delete-2">delete/2</a></h3>
+<div class="spec">
+<p><code>delete(Name::atom(), Key::<a href="#type-key" docgen-rel="seetype" docgen-href="#key/0">key()</a>) -&gt; ok</code><br></p>
+<p><code>Name</code>: The registered name of the process<br>
+<code>Key</code>: The key to delete
+ <br>
+</p>
+<p>returns: ok Returns immediately, check process mailbox for:
+  {ok, NewData} | {error, not_found}</p>
+</div><p>Deletes a key-value pair from the store.
+ </p>
+
+<h3 class="function"><a name="find-2">find/2</a></h3>
+<div class="spec">
+<p><code>find(Name::atom(), Key::<a href="#type-key" docgen-rel="seetype" docgen-href="#key/0">key()</a>) -&gt; ok</code><br></p>
+<p><code>Name</code>: The registered name of the process<br>
+<code>Key</code>: The key to find
+ <br>
+</p>
+<p>returns: ok Returns immediately, check process mailbox for:
+  {ok, {Value, Comment}} | error</p>
+</div><p>Finds a value by key without removal.
+ </p>
+
+<h3 class="function"><a name="is_member-2">is_member/2</a></h3>
+<div class="spec">
+<p><code>is_member(Name::atom(), Key::<a href="#type-key" docgen-rel="seetype" docgen-href="#key/0">key()</a>) -&gt; ok</code><br></p>
+<p><code>Name</code>: The registered name of the process<br>
+<code>Key</code>: The key to check
+ <br>
+</p>
+<p>returns: ok Returns immediately, check process mailbox for boolean response</p>
+</div><p>Checks if a key exists in the store.
+ </p>
+
+<h3 class="function"><a name="take-2">take/2</a></h3>
+<div class="spec">
+<p><code>take(Name::atom(), Key::<a href="#type-key" docgen-rel="seetype" docgen-href="#key/0">key()</a>) -&gt; ok</code><br></p>
+<p><code>Name</code>: The registered name of the process<br>
+<code>Key</code>: The key to retrieve
+ <br>
+</p>
+<p>returns: ok Returns immediately, check process mailbox for:
+  {ok, {Value, Comment}} | {error, no_such_key}</p>
+</div><p>Retrieves and removes a value by key.
+ </p>
+<hr>
+
+<div class="navbar"><a name="#navbar_bottom"></a><table width="100%" border="0" cellspacing="0" cellpadding="2" summary="navigation bar"><tr><td><a href="overview-summary.html" target="overviewFrame">Overview</a></td><td><a href="http://www.erlang.org/"><img src="erlang.png" align="right" border="0" alt="erlang logo"></a></td></tr></table></div>
+<p><i>Generated by EDoc</i></p>
+</body>
+</html>

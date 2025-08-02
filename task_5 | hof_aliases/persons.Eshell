@@ -1,0 +1,51 @@
+Erlang/OTP 27 [erts-15.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]
+
+Eshell V15.2 (press Ctrl+G to abort, type help(). for help)
+1> c(persons).
+{ok,persons}
+2> rr("person.hrl").
+[person]
+3> Persons = [#person{id = 1,name = "Bob",age = 23,gender = male},
+      #person{id = 2,name = "Kate",age = 20,gender = female},
+      #person{id = 3,name = "Jack",age = 34,gender = male},
+       #person{id = 4,name = "Nata",age = 54,gender = female}].
+[#person{id = 1,name = "Bob",age = 23,gender = male},
+ #person{id = 2,name = "Kate",age = 20,gender = female},
+ #person{id = 3,name = "Jack",age = 34,gender = male},
+ #person{id = 4,name = "Nata",age = 54,gender = female}]
+4> persons:get_average_age(Persons).
+{ok, 32.75}
+5> persons:filter(fun(#person{age = Age}) -> Age >= 30 end, Persons).
+[#person{id = 3,name = "Jack",age = 34,gender = male},
+ #person{id = 4,name = "Nata",age = 54,gender = female}]
+6> persons:filter(fun(#person{gender = Gender}) -> Gender == male end, Persons).
+[#person{id = 1,name = "Bob",age = 23,gender = male},
+ #person{id = 3,name = "Jack",age = 34,gender = male}]
+7> persons:any(fun(#person{gender = Gender}) -> Gender == female end, Persons).
+true
+8> persons:all(fun(#person{age = Age}) -> Age >= 20 end, Persons).
+true
+9> persons:all(fun(#person{age = Age}) -> Age =< 30 end, Persons).
+false
+10> Persons.
+[#person{id = 1,name = "Bob",age = 23,gender = male},
+ #person{id = 2,name = "Kate",age = 20,gender = female},
+ #person{id = 3,name = "Jack",age = 34,gender = male},
+ #person{id = 4,name = "Nata",age = 54,gender = female}]
+11> persons:update(fun(#person{name = "Jack", age = Age} = Person) ->
+    Person#person{age = Age + 1};
+    (Person) -> Person end, Persons).
+[#person{id = 1,name = "Bob",age = 23,gender = male},
+ #person{id = 2,name = "Kate",age = 20,gender = female},
+ #person{id = 3,name = "Jack",age = 35,gender = male},
+ #person{id = 4,name = "Nata",age = 54,gender = female}]
+12> persons:update(fun(#person{age = Age, gender = female} = Person) ->
+    Person#person{age = Age - 1};
+    (Person) -> Person end, Persons).
+[#person{id = 1,name = "Bob",age = 23,gender = male},
+ #person{id = 2,name = "Kate",age = 19,gender = female},
+ #person{id = 3,name = "Jack",age = 34,gender = male},
+ #person{id = 4,name = "Nata",age = 53,gender = female}]
+13> q().
+ok
+14> %   

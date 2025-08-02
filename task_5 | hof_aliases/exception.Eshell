@@ -1,0 +1,20 @@
+Erlang/OTP 27 [erts-15.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]
+
+Eshell V15.2 (press Ctrl+G to abort, type help(). for help)
+1> c(exceptions).
+{ok,exceptions}
+2> exceptions:catch_all(fun() -> 1/0 end).
+Action #Fun<erl_eval.43.18682967> failed, reason badarith 
+error
+3> exceptions:catch_all(fun() -> throw(custom_exceptions) end).
+Action #Fun<erl_eval.43.18682967> failed, reason custom_exceptions 
+throw
+4> exceptions:catch_all(fun() -> exit(killed) end).
+Action #Fun<erl_eval.43.18682967> failed, reason killed 
+exit
+5> exceptions:catch_all(fun() -> erlang:error(runtime_exception) end).
+Action #Fun<erl_eval.43.18682967> failed, reason runtime_exception 
+error
+6> q().
+ok
+7> % 

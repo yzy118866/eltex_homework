@@ -1,0 +1,107 @@
+===> Verifying dependencies...
+===> Analyzing applications...
+===> Compiling myIoTDeV
+Erlang/OTP 28 [erts-16.0] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [dtrace]
+
+Ошибка при чтении файла: enoent
+Eshell V16.0 (press Ctrl+G to abort, type help(). for help)
+===> Booted myIoTDeV
+
+1> Dev1 = #device{
+   id = dev_1,
+   name = temp sensor,
+   location = kitchen,
+   temperature = 24,
+   metrics = [#{temp => 24, other_params => other}]}.
+* 3:13: syntax error before: sensor
+1> Dev1 = #device{
+   id = dev_1,
+   name = temp_sensor,
+   location = kitchen,
+   temperature = 24,
+   metrics = [#{temp => 24, other_params => other}]}.
+* 1:8: record device undefined
+2> rr("include/iotdev.hrl").
+[device]
+3> Dev1 = #device{
+   id = dev_1,
+   name = temp_sensor,
+   location = kitchen,
+   temperature = 24,
+   metrics = [#{temp => 24, other_params => other}]}.
+#device{id = dev_1,name = temp_sensor,location = kitchen,
+        temperature = 24,
+        metrics = [#{temp => 24,other_params => other}]}
+4> Dev2 = #device{
+   id = dev_2,
+   name = vater_leak_sensor,
+   location = kitchen,
+   temperature = 26,
+   metrics = [#{temp => 26, other_params => other, water_consumption => 124}]}.
+#device{id = dev_2,name = vater_leak_sensor,
+        location = kitchen,temperature = 26,
+        metrics = [#{temp => 26,other_params => other,water_consumption => 124}]}
+5> iotdev:add_device(Dev1).
+ok
+6> iotdev:add_device(Dev2).
+ok
+7> iotdev:lookup_device(dev_1).
+{ok,#device{id = dev_1,name = temp_sensor,
+            location = kitchen,temperature = 24,
+            metrics = [#{temp => 24,other_params => other}]}}
+8> iotdev:lookup_device(dev_2).
+{ok,#device{id = dev_2,name = vater_leak_sensor,
+            location = kitchen,temperature = 26,
+            metrics = [#{temp => 26,other_params => other,
+                         water_consumption => 124}]}}
+9> UpdateDev1 = #device{id = dev_1,
+   name = temp_sensor,
+   location = kitchen,
+   temperature = 21,
+   metrics = [#{temp => 21, other_params => other}]}.
+#device{id = dev_1,name = temp_sensor,location = kitchen,
+        temperature = 21,
+        metrics = [#{temp => 21,other_params => other}]}
+10> iotdev:update_device(UpdateDev1).
+ok
+11> iotdev:lookup_device(dev_1).
+{ok,#device{id = dev_1,name = temp_sensor,
+            location = kitchen,temperature = 21,
+            metrics = [#{temp => 21,other_params => other}]}}
+12> iotdev:delete_device(dev_2).
+ok
+13> iotdev:lookup_device(dev_2).
+{error,not_found}
+14> iotdev:stop().
+ok
+=SUPERVISOR REPORT==== 2-Jun-2025::19:37:38.244565 ===
+    supervisor: {local,myIoTDeV_sup}
+    errorContext: child_terminated
+    reason: normal
+    offender: [{pid,<0.164.0>},
+               {id,iotdev},
+               {mfargs,{iotdev,start_link,[]}},
+               {restart_type,permanent},
+               {significant,false},
+               {shutdown,5000},
+               {child_type,worker}]
+
+=SUPERVISOR REPORT==== 2-Jun-2025::19:37:38.244992 ===
+    supervisor: {local,myIoTDeV_sup}
+    errorContext: shutdown
+    reason: reached_max_restart_intensity
+    offender: [{pid,<0.164.0>},
+               {id,iotdev},
+               {mfargs,{iotdev,start_link,[]}},
+               {restart_type,permanent},
+               {significant,false},
+               {shutdown,5000},
+               {child_type,worker}]
+
+=INFO REPORT==== 2-Jun-2025::19:37:38.248729 ===
+    application: myIoTDeV
+    exited: shutdown
+    type: temporary
+
+15> q().
+ok

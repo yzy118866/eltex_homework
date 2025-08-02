@@ -1,0 +1,25 @@
+Erlang/OTP 27 [erts-15.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]
+
+Eshell V15.2 (press Ctrl+G to abort, type help(). for help)
+1> cd(converter).
+/Users/matveystepakin/Desktop/erlang/task_5/converter
+ok
+2> c(converter).
+{ok,converter}
+3> ToRub = fun ({usd, Amount}) -> {ok, Amount * 86.16};
+                  ({euro, Amount}) -> {ok, Amount * 94.77};
+                  ({peso, Amount}) -> {ok, Amount * 4.13};
+                  ({yene, Amount}) -> {ok, Amount * 0.59}
+              end.
+#Fun<erl_eval.42.18682967>
+4> ToRub({usd, 100}).
+{ok,8616.0}
+5> ToRub({peso, 12}).
+{ok,49.56}
+6> ToRub({yene, 30}).
+{ok,17.7}
+7> ToRub({euro, -15}).
+{ok,-1421.55}
+8> q().
+ok
+9> %                                                                    
